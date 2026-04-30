@@ -80,5 +80,38 @@ def create_app():
 # Create the app instance
 app = create_app()
 
+# Create tables and default users when app starts
+with app.app_context():
+    db.create_all()
+    
+    # Check if users exist, if not create them
+    from models.user import User
+    from werkzeug.security import generate_password_hash
+    
+    if User.query.count() == 0:
+        users = [
+            {'username': 'faculty_admin', 'email': 'faculty@kyu.ac.ug', 'full_name': 'Dr. Faculty Admin', 'role': 'faculty_admin', 'faculty': 'Computing & IT', 'department': None},
+            {'username': 'hod', 'email': 'hod@kyu.ac.ug', 'full_name': 'Prof. HOD', 'role': 'hod', 'faculty': 'Computing & IT', 'department': 'Computer Science'},
+            {'username': 'dean', 'email': 'dean@kyu.ac.ug', 'full_name': 'Prof. Dean', 'role': 'dean', 'faculty': 'Computing & IT', 'department': None},
+            {'username': 'registrar', 'email': 'registrar@kyu.ac.ug', 'full_name': 'Dr. Registrar', 'role': 'registrar', 'faculty': None, 'department': None},
+            {'username': 'admissions', 'email': 'admissions@kyu.ac.ug', 'full_name': 'Mr. Admissions', 'role': 'admissions', 'faculty': None, 'department': None},
+            {'username': 'dean_students', 'email': 'deanstudents@kyu.ac.ug', 'full_name': 'Ms. Dean Students', 'role': 'dean_students', 'faculty': None, 'department': None},
+        ]
+        
+        for user_data in users:
+            user = User(
+                username=user_data['username'],
+                email=user_data['email'],
+                password_hash=generate_password_hash('password123'),
+                full_name=user_data['full_name'],
+                role=user_data['role'],
+                faculty=user_data.get('faculty'),
+                department=user_data.get('department')
+            )
+            db.session.add(user)
+        
+        db.session.commit()
+        print("Default users created!")
+
 if __name__ == '__main__':
     app.run(debug=True)
