@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Course Units Management</h2>
+        <p class="text-gray-500 dark:text-gray-400">Manage course units by semester</p>
+    </div>
+
+    <!-- Course Selector Card -->
+    <div class="card">
+        <div class="flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex-1">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Select Course</label>
+                <select id="course-selector" class="w-full md:w-96 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+                    <option value="">-- Select a course --</option>
+                    {% for course in courses %}
+                    <option value="{{ course.id }}">{{ course.code }} - {{ course.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mt-6">
+                <button id="add-unit-btn" onclick="openAddModal()" class="btn-primary" style="display: none;">
+                    <i class="fas fa-plus"></i> Add New Unit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Units Display Area -->
+    <div id="units-display">
+        <div class="card text-center py-12">
+            <i class="fas fa-layer-group text-5xl text-gray-300 dark:text-gray-600 mb-3"></i>
+            <p class="text-gray-500 dark:text-gray-400">Select a course to view its units</p>
+        </div>
+    </div>
+</div>
+
+<!-- Add Unit Modal -->
+<div id="add-unit-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-lg bg-white dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Add New Unit</h3>
+            <button onclick="closeAddModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <form id="add-unit-form" method="POST" action="{{ url_for('units.add_unit') }}">
+            <input type="hidden" id="add_course_id" name="course_id">
+            
+            <div class="mb-3">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Unit Code *</label>
+                <input type="text" name="unit_code" required class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+            </div>
+            
+            <div class="mb-3">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Unit Name *</label>
+                <input type="text" name="unit_name" required class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+            </div>
+            
+            <div class="mb-3">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Semester *</label>
+                <select name="semester" required class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Credits *</label>
+                <input type="number" name="credits" required min="1" max="6" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+            </div>
+            
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeAddModal()" class="btn-secondary">Cancel</button>
+                <button type="submit" class="btn-primary">Add Unit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Unit Modal -->
+<div id="edit-unit-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-lg bg-white dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Edit Unit</h3>
+            <button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <form id="edit-unit-form" method="POST">
+            <input type="hidden" id="edit_unit_id" name="unit_id">
+            
+            <div class="mb-3">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Unit Code *</label>
+                <input type="text" id="edit_unit_code" name="unit_code" required class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+            </div>
+            
+            <div class="mb-3">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Unit Name *</label>
+                <input type="text" id="edit_unit_name" name="unit_name" required class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+            </div>
+            
+            <div class="mb-3">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Semester *</label>
+                <select id="edit_semester" name="semester" required class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Credits *</label>
+                <input type="number" id="edit_credits" name="credits" required min="1" max="6" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+            </div>
+            
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeEditModal()" class="btn-secondary">Cancel</button>
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentCourseId = null;
+    
+    document.getElementById('course-selector').addEventListener('change', function() {
+        currentCourseId = this.value;
+        const addBtn = document.getElementById('add-unit-btn');
+        if (currentCourseId) {
+            addBtn.style.display = 'inline-flex';
+            loadUnits(currentCourseId);
+        } else {
+            addBtn.style.display = 'none';
+            document.getElementById('units-display').innerHTML = `
+                <div class="card text-center py-12">
+                    <i class="fas fa-layer-group text-5xl text-gray-300 dark:text-gray-600 mb-3"></i>
+                    <p class="text-gray-500 dark:text-gray-400">Select a course to view its units</p>
+                </div>
+            `;
+        }
+    });
+    
+    function loadUnits(courseId) {
+        fetch(`/units/get_units/${courseId}`)
+            .then(response => response.json())
+            .then(data => {
+                displayUnits(data.units_by_semester);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('units-display').innerHTML = `
+                    <div class="card text-center py-12 text-red-500">
+                        <i class="fas fa-exclamation-circle text-5xl mb-3"></i>
+                        <p>Error loading units. Please try again.</p>
+                    </div>
+                `;
+            });
+    }
+    
+    function displayUnits(unitsBySemester) {
+        if (!unitsBySemester || unitsBySemester.length === 0) {
+            document.getElementById('units-display').innerHTML = `
+                <div class="card text-center py-12">
+                    <i class="fas fa-info-circle text-5xl text-gray-300 dark:text-gray-600 mb-3"></i>
+                    <p class="text-gray-500 dark:text-gray-400">No units found for this course.</p>
+                    <button onclick="openAddModal()" class="mt-3 btn-primary">
+                        <i class="fas fa-plus"></i> Add First Unit
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = '';
+        
+        for (const semesterData of unitsBySemester) {
+            html += `
+                <div class="card mb-4">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
+                            <i class="fas fa-calendar-alt text-blue-600 mr-2"></i>Semester ${semesterData.semester}
+                        </h3>
+                        <button onclick="openAddModal()" class="btn-secondary text-sm">
+                            <i class="fas fa-plus"></i> Add Unit
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Unit Code</th>
+                                    <th>Unit Name</th>
+                                    <th class="text-center">Credits</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+            
+            semesterData.units.forEach((unit, index) => {
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td class="font-mono text-sm">${escapeHtml(unit.unit_code)}</td>
+                        <td>${escapeHtml(unit.unit_name)}</td>
+                        <td class="text-center"><span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">${unit.credits} credits</span></td>
+                        <td class="text-center">
+                            <button onclick="openEditModal(${unit.id}, '${escapeHtml(unit.unit_code)}', '${escapeHtml(unit.unit_name)}', ${semesterData.semester}, ${unit.credits})" 
+                                    class="action-icon" title="Edit">
+                                <i class="fas fa-edit text-blue-600"></i>
+                            </button>
+                            <a href="/units/delete/${unit.id}" 
+                               onclick="return confirm('Are you sure you want to delete this unit?')"
+                               class="action-icon" title="Delete">
+                                <i class="fas fa-trash text-red-600"></i>
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+        
+        document.getElementById('units-display').innerHTML = html;
+    }
+    
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    function openAddModal() {
+        if (!currentCourseId) {
+            alert('Please select a course first.');
+            return;
+        }
+        document.getElementById('add_course_id').value = currentCourseId;
+        document.getElementById('add-unit-modal').classList.remove('hidden');
+    }
+    
+    function closeAddModal() {
+        document.getElementById('add-unit-modal').classList.add('hidden');
+        document.getElementById('add-unit-form').reset();
+    }
+    
+    function openEditModal(unitId, unitCode, unitName, semester, credits) {
+        document.getElementById('edit_unit_id').value = unitId;
+        document.getElementById('edit_unit_code').value = unitCode;
+        document.getElementById('edit_unit_name').value = unitName;
+        document.getElementById('edit_semester').value = semester;
+        document.getElementById('edit_credits').value = credits;
+        document.getElementById('edit-unit-form').action = `/units/edit/${unitId}`;
+        document.getElementById('edit-unit-modal').classList.remove('hidden');
+    }
+    
+    function closeEditModal() {
+        document.getElementById('edit-unit-modal').classList.add('hidden');
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Student Applications</h2>
+            <p class="text-gray-500 dark:text-gray-400">Manage and review student applications</p>
+        </div>
+        <button class="btn-secondary" onclick="exportApplications()">
+            <i class="fas fa-download"></i> Export to Excel
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="card">
+        <div class="flex flex-wrap gap-3 items-center">
+            <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2">
+                <option>All Programmes</option>
+                <option>BSc Information Technology</option>
+                <option>BSc Computer Science</option>
+                <option>Bachelor of Business Administration</option>
+                <option>Diploma in IT</option>
+            </select>
+            <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2">
+                <option>All Status</option>
+                <option>Pending</option>
+                <option>Eligible</option>
+                <option>Not Eligible</option>
+                <option>Accepted</option>
+                <option>Rejected</option>
+            </select>
+            <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2">
+                <option>All Entry Schemes</option>
+                <option>Direct Entry</option>
+                <option>Diploma Entry</option>
+                <option>Graduate Entry</option>
+            </select>
+            <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2">
+                <option>2024/2025</option>
+                <option>2023/2024</option>
+                <option>2022/2023</option>
+            </select>
+            <div class="flex-1 relative">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="text" placeholder="Search by student name or registration number..." class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications Table -->
+    <div class="card">
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="w-8"><input type="checkbox" id="select-all"></th>
+                        <th>Application ID</th>
+                        <th>Student Name</th>
+                        <th>Registration No</th>
+                        <th>Programme</th>
+                        <th>Entry Scheme</th>
+                        <th>Application Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="font-mono text-sm">APP-001</td>
+                        <td class="font-medium">John Okello</td>
+                        <td>2024-28-BTECH-001</td>
+                        <td>BSc Information Technology</td>
+                        <td>Direct Entry</td>
+                        <td class="text-sm">2026-04-20</td>
+                        <td><span class="status-pending"><i class="fas fa-circle text-xs"></i> Pending</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="action-icon" title="View Details" onclick="viewApplication('John Okello')">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </button>
+                                <button class="action-icon" title="Approve" onclick="approveApplication('John Okello')">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </button>
+                                <button class="action-icon" title="Reject" onclick="rejectApplication('John Okello')">
+                                    <i class="fas fa-times text-red-600"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="font-mono text-sm">APP-002</td>
+                        <td class="font-medium">Sarah Nambi</td>
+                        <td>2024-28-BTECH-002</td>
+                        <td>BSc Computer Science</td>
+                        <td>Diploma Entry</td>
+                        <td class="text-sm">2026-04-19</td>
+                        <td><span class="status-active"><i class="fas fa-circle text-xs"></i> Eligible</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="action-icon" title="View Details" onclick="viewApplication('Sarah Nambi')">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </button>
+                                <button class="action-icon" title="Accept" onclick="acceptApplication('Sarah Nambi')">
+                                    <i class="fas fa-check-circle text-green-600"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="font-mono text-sm">APP-003</td>
+                        <td class="font-medium">Peter Mukasa</td>
+                        <td>2024-28-BTECH-003</td>
+                        <td>Bachelor of Business Administration</td>
+                        <td>Direct Entry</td>
+                        <td class="text-sm">2026-04-18</td>
+                        <td><span class="status-rejected"><i class="fas fa-circle text-xs"></i> Not Eligible</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="action-icon" title="View Details" onclick="viewApplication('Peter Mukasa')">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="font-mono text-sm">APP-004</td>
+                        <td class="font-medium">Grace Achieng</td>
+                        <td>2024-28-BTECH-004</td>
+                        <td>BSc Information Technology</td>
+                        <td>Direct Entry</td>
+                        <td class="text-sm">2026-04-17</td>
+                        <td><span class="status-active"><i class="fas fa-circle text-xs"></i> Accepted</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="action-icon" title="View Details" onclick="viewApplication('Grace Achieng')">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="font-mono text-sm">APP-005</td>
+                        <td class="font-medium">James Otim</td>
+                        <td>2024-28-BTECH-005</td>
+                        <td>Diploma in Information Technology</td>
+                        <td>Certificate Entry</td>
+                        <td class="text-sm">2026-04-16</td>
+                        <td><span class="status-pending"><i class="fas fa-circle text-xs"></i> Pending</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="action-icon" title="View Details" onclick="viewApplication('James Otim')">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </button>
+                                <button class="action-icon" title="Approve" onclick="approveApplication('James Otim')">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </button>
+                                <button class="action-icon" title="Reject" onclick="rejectApplication('James Otim')">
+                                    <i class="fas fa-times text-red-600"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bulk Actions -->
+        <div class="flex justify-between items-center mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div class="flex gap-2">
+                <button class="btn-secondary text-sm" onclick="bulkApprove()">
+                    <i class="fas fa-check"></i> Bulk Approve
+                </button>
+                <button class="btn-danger text-sm" onclick="bulkReject()">
+                    <i class="fas fa-times"></i> Bulk Reject
+                </button>
+            </div>
+            <div class="flex gap-1">
+                <button class="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 disabled:opacity-50" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="px-3 py-1 bg-blue-600 text-white rounded">1</button>
+                <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100">2</button>
+                <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100">3</button>
+                <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Application Details Modal -->
+<div id="app-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl shadow-lg rounded-lg bg-white dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-white">Application Details</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="app-modal-content" class="mb-4">
+            <!-- Dynamic content loaded here -->
+        </div>
+        <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="btn-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function viewApplication(studentName) {
+        document.getElementById('app-modal-content').innerHTML = `
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div><strong>Student Name:</strong> ${studentName}</div>
+                    <div><strong>Registration No:</strong> 2024-28-BTECH-001</div>
+                    <div><strong>Email:</strong> ${studentName.toLowerCase().replace(' ', '.')}@example.com</div>
+                    <div><strong>Phone:</strong> +256 7XX XXX XXX</div>
+                    <div><strong>Programme:</strong> BSc Information Technology</div>
+                    <div><strong>Entry Scheme:</strong> Direct Entry</div>
+                    <div><strong>Application Date:</strong> 2026-04-20</div>
+                    <div><strong>Status:</strong> Pending</div>
+                </div>
+                <div><strong>Qualifications:</strong></div>
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
+                    <p><strong>UACE:</strong> 2 Principal passes - Mathematics (A), Physics (B)</p>
+                    <p><strong>UCE:</strong> 8 passes - 3 Distinctions, 5 Credits</p>
+                </div>
+                <div><strong>Documents Submitted:</strong></div>
+                <ul class="list-disc list-inside text-sm">
+                    <li>UACE Certificate - <a href="#" class="text-blue-600">Download</a></li>
+                    <li>UCE Certificate - <a href="#" class="text-blue-600">Download</a></li>
+                    <li>Birth Certificate - <a href="#" class="text-blue-600">Download</a></li>
+                </ul>
+            </div>
+        `;
+        document.getElementById('app-modal').classList.remove('hidden');
+    }
+    
+    function closeModal() {
+        document.getElementById('app-modal').classList.add('hidden');
+    }
+    
+    function approveApplication(studentName) {
+        if(confirm(`Approve application for ${studentName}?`)) {
+            alert(`Application for ${studentName} has been approved!`);
+        }
+    }
+    
+    function rejectApplication(studentName) {
+        if(confirm(`Reject application for ${studentName}?`)) {
+            alert(`Application for ${studentName} has been rejected.`);
+        }
+    }
+    
+    function acceptApplication(studentName) {
+        if(confirm(`Accept ${studentName} into the programme?`)) {
+            alert(`${studentName} has been accepted!`);
+        }
+    }
+    
+    function bulkApprove() {
+        alert('Bulk approve selected applications');
+    }
+    
+    function bulkReject() {
+        alert('Bulk reject selected applications');
+    }
+    
+    function exportApplications() {
+        alert('Export applications to Excel');
+    }
+    
+    document.getElementById('select-all')?.addEventListener('change', function(e) {
+        document.querySelectorAll('.data-table tbody input[type="checkbox"]').forEach(cb => {
+            cb.checked = e.target.checked;
+        });
+    });
+</script>
+{% endblock %}

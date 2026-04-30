@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Application Cycles</h2>
+            <p class="text-gray-500 dark:text-gray-400">Manage admission cycles and calls for applications</p>
+        </div>
+        <button class="btn-primary" onclick="openCycleModal()">
+            <i class="fas fa-plus"></i> Create New Cycle
+        </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex border-b border-gray-200 dark:border-gray-700">
+        <button class="px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-blue-600" id="tab-active" onclick="showActiveCycles()">
+            Active Cycles
+        </button>
+        <button class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400" id="tab-past" onclick="showPastCycles()">
+            Past Cycles
+        </button>
+        <button class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400" id="tab-upcoming" onclick="showUpcomingCycles()">
+            Upcoming Cycles
+        </button>
+    </div>
+
+    <!-- Active Cycles Section -->
+    <div id="active-cycles-section">
+        <div class="grid grid-cols-1 gap-4">
+            <div class="card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">BSc Information Technology - Direct Entry</h3>
+                            <span class="status-active text-xs">Active</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                            <i class="far fa-calendar-alt"></i> 15 Jan 2025 - 30 May 2025
+                        </p>
+                        <div class="flex flex-wrap gap-4 text-sm">
+                            <span><i class="fas fa-users"></i> Applications: <strong>127</strong></span>
+                            <span><i class="fas fa-user-check"></i> Eligible: <strong>89</strong></span>
+                            <span><i class="fas fa-user-graduate"></i> Accepted: <strong>45</strong></span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn-secondary text-sm" onclick="viewCycleDetails('BSc IT Direct Entry')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn-primary text-sm" onclick="manageApplications('BSc IT Direct Entry')">
+                            <i class="fas fa-users"></i> Manage Apps
+                        </button>
+                        <button class="btn-danger text-sm" onclick="closeCycle('BSc IT Direct Entry')">
+                            <i class="fas fa-ban"></i> Close
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Progress</span>
+                        <span class="font-medium">65%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2 mt-1">
+                        <div class="bg-green-600 h-2 rounded-full" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">BSc Information Technology - Diploma Entry</h3>
+                            <span class="status-active text-xs">Active</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                            <i class="far fa-calendar-alt"></i> 15 Jan 2025 - 30 May 2025
+                        </p>
+                        <div class="flex flex-wrap gap-4 text-sm">
+                            <span><i class="fas fa-users"></i> Applications: <strong>45</strong></span>
+                            <span><i class="fas fa-user-check"></i> Eligible: <strong>32</strong></span>
+                            <span><i class="fas fa-user-graduate"></i> Accepted: <strong>18</strong></span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn-secondary text-sm" onclick="viewCycleDetails('BSc IT Diploma Entry')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn-primary text-sm" onclick="manageApplications('BSc IT Diploma Entry')">
+                            <i class="fas fa-users"></i> Manage Apps
+                        </button>
+                        <button class="btn-danger text-sm" onclick="closeCycle('BSc IT Diploma Entry')">
+                            <i class="fas fa-ban"></i> Close
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Progress</span>
+                        <span class="font-medium">40%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2 mt-1">
+                        <div class="bg-green-600 h-2 rounded-full" style="width: 40%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Bachelor of Business Administration - Direct Entry</h3>
+                            <span class="status-active text-xs">Active</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                            <i class="far fa-calendar-alt"></i> 01 Feb 2025 - 15 Jun 2025
+                        </p>
+                        <div class="flex flex-wrap gap-4 text-sm">
+                            <span><i class="fas fa-users"></i> Applications: <strong>89</strong></span>
+                            <span><i class="fas fa-user-check"></i> Eligible: <strong>67</strong></span>
+                            <span><i class="fas fa-user-graduate"></i> Accepted: <strong>34</strong></span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn-secondary text-sm" onclick="viewCycleDetails('BBA Direct Entry')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn-primary text-sm" onclick="manageApplications('BBA Direct Entry')">
+                            <i class="fas fa-users"></i> Manage Apps
+                        </button>
+                        <button class="btn-danger text-sm" onclick="closeCycle('BBA Direct Entry')">
+                            <i class="fas fa-ban"></i> Close
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Progress</span>
+                        <span class="font-medium">38%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2 mt-1">
+                        <div class="bg-green-600 h-2 rounded-full" style="width: 38%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Past Cycles Section (Hidden by default) -->
+    <div id="past-cycles-section" class="hidden">
+        <div class="card">
+            <div class="flex justify-between items-center p-3">
+                <div>
+                    <h3 class="font-semibold">BSc Computer Science - Direct Entry 2024</h3>
+                    <p class="text-sm text-gray-500">Closed: 30 Dec 2024</p>
+                </div>
+                <div>
+                    <span class="status-draft text-sm">Closed</span>
+                    <button class="btn-secondary text-sm ml-2" onclick="viewCycleDetails('BSc CS 2024')">View Report</button>
+                </div>
+            </div>
+        </div>
+        <div class="card mt-2">
+            <div class="flex justify-between items-center p-3">
+                <div>
+                    <h3 class="font-semibold">Diploma in IT - 2024</h3>
+                    <p class="text-sm text-gray-500">Closed: 30 Nov 2024</p>
+                </div>
+                <div>
+                    <span class="status-draft text-sm">Closed</span>
+                    <button class="btn-secondary text-sm ml-2" onclick="viewCycleDetails('DIT 2024')">View Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Cycles Section (Hidden by default) -->
+    <div id="upcoming-cycles-section" class="hidden">
+        <div class="card">
+            <div class="flex justify-between items-center p-3">
+                <div>
+                    <h3 class="font-semibold">MSc Data Science - 2025/2026</h3>
+                    <p class="text-sm text-gray-500">Starts: 01 Sep 2025</p>
+                </div>
+                <div>
+                    <span class="status-pending text-sm">Scheduled</span>
+                    <button class="btn-primary text-sm ml-2" onclick="editCycle('MSc Data Science')">Edit</button>
+                </div>
+            </div>
+        </div>
+        <div class="card mt-2">
+            <div class="flex justify-between items-center p-3">
+                <div>
+                    <h3 class="font-semibold">BSc Cybersecurity - 2025/2026</h3>
+                    <p class="text-sm text-gray-500">Starts: 15 Oct 2025</p>
+                </div>
+                <div>
+                    <span class="status-pending text-sm">Draft</span>
+                    <button class="btn-primary text-sm ml-2" onclick="editCycle('BSc Cybersecurity')">Edit</button>
+                    <button class="btn-success text-sm ml-1" onclick="publishCycle('BSc Cybersecurity')">Publish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Cycle Modal -->
+<div id="cycle-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl shadow-lg rounded-lg bg-white dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-white" id="modal-title">Create New Application Cycle</h3>
+            <button onclick="closeCycleModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <form id="cycle-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Select Course *</label>
+                <select class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+                    <option value="">-- Select a course --</option>
+                    <option>BSc Information Technology (BIT-01)</option>
+                    <option>BSc Computer Science (BSC-01)</option>
+                    <option>Bachelor of Business Administration (BBA-01)</option>
+                    <option>Diploma in Information Technology (DIT-01)</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Entry Scheme *</label>
+                <select class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+                    <option>Direct Entry</option>
+                    <option>Diploma Entry</option>
+                    <option>Graduate Entry</option>
+                    <option>Certificate Entry</option>
+                </select>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Start Date *</label>
+                    <input type="date" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">End Date *</label>
+                    <input type="date" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700">
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Application Fee (UGX)</label>
+                <input type="number" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700" placeholder="e.g., 50000">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Instructions for Applicants</label>
+                <textarea rows="3" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700" placeholder="Provide any special instructions for applicants..."></textarea>
+            </div>
+            
+            <div class="flex justify-end gap-2 pt-4 border-t">
+                <button type="button" onclick="closeCycleModal()" class="btn-secondary">Cancel</button>
+                <button type="button" class="btn-primary" onclick="saveCycle()">Save as Draft</button>
+                <button type="button" class="btn-success" onclick="publishCycleNow()">Publish Now</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentTab = 'active';
+    
+    function showActiveCycles() {
+        currentTab = 'active';
+        document.getElementById('active-cycles-section').classList.remove('hidden');
+        document.getElementById('past-cycles-section').classList.add('hidden');
+        document.getElementById('upcoming-cycles-section').classList.add('hidden');
+        document.getElementById('tab-active').className = 'px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-blue-600';
+        document.getElementById('tab-past').className = 'px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400';
+        document.getElementById('tab-upcoming').className = 'px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400';
+    }
+    
+    function showPastCycles() {
+        currentTab = 'past';
+        document.getElementById('active-cycles-section').classList.add('hidden');
+        document.getElementById('past-cycles-section').classList.remove('hidden');
+        document.getElementById('upcoming-cycles-section').classList.add('hidden');
+        document.getElementById('tab-past').className = 'px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-blue-600';
+        document.getElementById('tab-active').className = 'px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400';
+        document.getElementById('tab-upcoming').className = 'px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400';
+    }
+    
+    function showUpcomingCycles() {
+        currentTab = 'upcoming';
+        document.getElementById('active-cycles-section').classList.add('hidden');
+        document.getElementById('past-cycles-section').classList.add('hidden');
+        document.getElementById('upcoming-cycles-section').classList.remove('hidden');
+        document.getElementById('tab-upcoming').className = 'px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-blue-600';
+        document.getElementById('tab-active').className = 'px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400';
+        document.getElementById('tab-past').className = 'px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400';
+    }
+    
+    function openCycleModal() {
+        document.getElementById('modal-title').textContent = 'Create New Application Cycle';
+        document.getElementById('cycle-modal').classList.remove('hidden');
+    }
+    
+    function closeCycleModal() {
+        document.getElementById('cycle-modal').classList.add('hidden');
+    }
+    
+    function saveCycle() {
+        alert('Application cycle saved as draft!');
+        closeCycleModal();
+    }
+    
+    function publishCycleNow() {
+        alert('Application cycle published successfully!');
+        closeCycleModal();
+    }
+    
+    function viewCycleDetails(cycleName) {
+        alert(`View details for: ${cycleName}`);
+    }
+    
+    function manageApplications(cycleName) {
+        alert(`Manage applications for: ${cycleName}`);
+    }
+    
+    function closeCycle(cycleName) {
+        if(confirm(`Close application cycle "${cycleName}"? This will stop new applications.`)) {
+            alert(`Cycle "${cycleName}" has been closed.`);
+        }
+    }
+    
+    function editCycle(cycleName) {
+        document.getElementById('modal-title').textContent = `Edit: ${cycleName}`;
+        document.getElementById('cycle-modal').classList.remove('hidden');
+    }
+    
+    function publishCycle(cycleName) {
+        if(confirm(`Publish "${cycleName}" to the applicant portal?`)) {
+            alert(`Cycle "${cycleName}" has been published!`);
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Course Management</h2>
+        <p class="text-gray-500 dark:text-gray-400">Manage all courses in the system</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="card">
+        <div class="flex flex-wrap gap-3 items-center justify-between">
+            <div class="flex flex-wrap gap-3">
+                <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+                    <option>All Faculties</option>
+                    <option>Computing & IT</option>
+                    <option>Business</option>
+                    <option>Health Sciences</option>
+                </select>
+                <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+                    <option>All Status</option>
+                    <option>Published</option>
+                    <option>Pending</option>
+                    <option>Draft</option>
+                    <option>Approved</option>
+                </select>
+                <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+                    <option>All Levels</option>
+                    <option>Degree</option>
+                    <option>Diploma</option>
+                    <option>Postgraduate</option>
+                </select>
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" placeholder="Search courses..." class="pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 w-64">
+                </div>
+            </div>
+            <div class="flex gap-2">
+                {% if current_user.role == 'faculty_admin' %}
+                <a href="{{ url_for('courses.add') }}" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add New Course
+                </a>
+                {% endif %}
+                <button class="btn-secondary">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Table -->
+    <div class="card">
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="w-8"><input type="checkbox"></th>
+                        <th>S.No</th>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Faculty</th>
+                        <th>Level</th>
+                        <th>Status</th>
+                        <th>Last Modified</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>{{ loop.index }}</td>
+                        <td class="font-mono text-sm">{{ course.code }}</td>
+                        <td class="font-medium">{{ course.title }}</td>
+                        <td>{{ course.faculty }}</td>
+                        <td>{{ course.program_level }}</td>
+                        <td>
+                            {% if course.status == 'published' %}
+                            <span class="status-active"><i class="fas fa-circle text-xs"></i> Published</span>
+                            {% elif course.status == 'pending' or course.status == 'submitted' %}
+                            <span class="status-pending"><i class="fas fa-circle text-xs"></i> Pending</span>
+                            {% elif course.status == 'draft' %}
+                            <span class="status-draft"><i class="fas fa-circle text-xs"></i> Draft</span>
+                            {% elif course.status == 'rejected' %}
+                            <span class="status-rejected"><i class="fas fa-circle text-xs"></i> Rejected</span>
+                            {% else %}
+                            <span class="status-active"><i class="fas fa-circle text-xs"></i> {{ course.status|title }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-sm">{{ course.updated_at.strftime('%Y-%m-%d') if course.updated_at else course.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <button class="action-icon" title="Edit"><i class="fas fa-edit text-blue-600"></i></button>
+                            <button class="action-icon" title="View"><i class="fas fa-eye text-green-600"></i></button>
+                            <button class="action-icon" title="Delete"><i class="fas fa-trash text-red-600"></i></button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-gray-500">
+                            <i class="fas fa-book-open text-4xl mb-2 block"></i>
+                            No courses found. Click "Add New Course" to create one.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        <div class="flex justify-between items-center mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div class="text-sm text-gray-500 dark:text-gray-400">
+                Showing 1-{{ courses|length }} of {{ courses|length }} courses
+            </div>
+            <div class="flex gap-1">
+                <button class="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-50" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="px-3 py-1 bg-blue-600 text-white rounded">1</button>
+                <button class="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-700">2</button>
+                <button class="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-700">3</button>
+                <button class="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

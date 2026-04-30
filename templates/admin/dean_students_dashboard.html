@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Dean of Students Dashboard</h2>
+        <p class="text-gray-500 dark:text-gray-400">Student Welfare & Analytics</p>
+    </div>
+
+    <!-- Stats Cards Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs">Total Students</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ stats.total_students }}</p>
+                </div>
+                <div class="w-9 h-9 bg-[#1E3A5F] rounded-full flex items-center justify-center">
+                    <i class="fas fa-users text-white text-sm"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs">Applied This Year</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ stats.applied_this_year }}</p>
+                </div>
+                <div class="w-9 h-9 bg-[#1E3A5F] rounded-full flex items-center justify-center">
+                    <i class="fas fa-file-signature text-white text-sm"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs">Accepted Students</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ stats.accepted_students }}</p>
+                </div>
+                <div class="w-9 h-9 bg-[#1E3A5F] rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-check text-white text-sm"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs">Active Students</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">6,542</p>
+                </div>
+                <div class="w-9 h-9 bg-[#1E3A5F] rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-graduate text-white text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Applications by Faculty -->
+        <div class="card">
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-3">Applications by Faculty</h3>
+            <div class="space-y-3">
+                {% for faculty in applications_by_faculty %}
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm text-gray-700 dark:text-gray-300">{{ faculty.faculty }}</span>
+                        <span class="text-sm font-semibold">{{ faculty.count }}</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
+                        {% set max_count = applications_by_faculty[0].count if applications_by_faculty else 1 %}
+                        <div class="bg-blue-600 h-2 rounded-full" style="width: {{ (faculty.count / max_count * 100) if max_count > 0 else 0 }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Student Demographics -->
+        <div class="card">
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-3">Student Demographics</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="text-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
+                    <i class="fas fa-male text-blue-500 text-2xl mb-1"></i>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Male</p>
+                    <p class="text-xl font-bold">4,521</p>
+                    <p class="text-xs text-gray-400">55%</p>
+                </div>
+                <div class="text-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
+                    <i class="fas fa-female text-pink-500 text-2xl mb-1"></i>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Female</p>
+                    <p class="text-xl font-bold">3,713</p>
+                    <p class="text-xs text-gray-400">45%</p>
+                </div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                    <p class="text-xs text-gray-500">Undergraduate</p>
+                    <p class="font-bold">6,234</p>
+                </div>
+                <div class="p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                    <p class="text-xs text-gray-500">Postgraduate</p>
+                    <p class="font-bold">1,200</p>
+                </div>
+                <div class="p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                    <p class="text-xs text-gray-500">Diploma</p>
+                    <p class="font-bold">800</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Student Inquiries -->
+    <div class="card">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="font-semibold text-gray-800 dark:text-white">Recent Student Inquiries (via AI Chat)</h3>
+            <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1 text-sm">
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+                <option>All time</option>
+            </select>
+        </div>
+        <div class="space-y-2">
+            {% for inquiry in recent_inquiries %}
+            <div class="flex items-start gap-3 p-3 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg">
+                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-blue-600 dark:text-blue-300 text-sm"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-medium text-sm">{{ inquiry.student }}</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">{{ inquiry.question }}</p>
+                        </div>
+                        <span class="text-xs text-gray-400">{{ inquiry.date }}</span>
+                    </div>
+                    <div class="mt-2 flex gap-2">
+                        <button class="text-xs text-blue-600 hover:underline" onclick="replyToInquiry('{{ inquiry.student }}')">
+                            <i class="fas fa-reply"></i> Reply
+                        </button>
+                        <button class="text-xs text-gray-500 hover:underline" onclick="viewConversation('{{ inquiry.student }}')">
+                            <i class="fas fa-comments"></i> View Conversation
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-500">
+                <i class="fas fa-comment-dots text-4xl mb-2 block"></i>
+                No recent inquiries.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Upcoming Events & Deadlines -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card">
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-3">
+                <i class="fas fa-calendar-alt text-blue-600 mr-2"></i> Upcoming Events
+            </h3>
+            <div class="space-y-2">
+                <div class="flex items-center gap-3 p-2 border-b border-gray-100 dark:border-gray-700">
+                    <div class="text-center min-w-[50px]">
+                        <p class="font-bold text-lg">28</p>
+                        <p class="text-xs text-gray-500">Apr</p>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium">Orientation Week Begins</p>
+                        <p class="text-xs text-gray-400">Freshmen orientation</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-2 border-b border-gray-100 dark:border-gray-700">
+                    <div class="text-center min-w-[50px]">
+                        <p class="font-bold text-lg">15</p>
+                        <p class="text-xs text-gray-500">May</p>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium">Application Deadline</p>
+                        <p class="text-xs text-gray-400">Last day for applications</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-2">
+                    <div class="text-center min-w-[50px]">
+                        <p class="font-bold text-lg">01</p>
+                        <p class="text-xs text-gray-500">Jun</p>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium">Semester 1 Begins</p>
+                        <p class="text-xs text-gray-400">Academic year starts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-3">
+                <i class="fas fa-bolt text-yellow-500 mr-2"></i> Quick Actions
+            </h3>
+            <div class="flex flex-col gap-2">
+                <button class="btn-primary w-full justify-center" onclick="sendAnnouncement()">
+                    <i class="fas fa-bullhorn"></i> Send Announcement to Students
+                </button>
+                <button class="btn-secondary w-full justify-center" onclick="generateReport()">
+                    <i class="fas fa-chart-bar"></i> Generate Student Report
+                </button>
+                <button class="btn-secondary w-full justify-center" onclick="exportData()">
+                    <i class="fas fa-download"></i> Export Student Data
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function replyToInquiry(studentName) {
+        alert(`Reply to ${studentName}'s inquiry`);
+    }
+    
+    function viewConversation(studentName) {
+        alert(`View conversation with ${studentName}`);
+    }
+    
+    function sendAnnouncement() {
+        alert('Send announcement to all students');
+    }
+    
+    function generateReport() {
+        alert('Generate student report');
+    }
+    
+    function exportData() {
+        alert('Export student data to Excel');
+    }
+</script>
+{% endblock %}

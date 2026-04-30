@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Head of Department Dashboard</h2>
+        <p class="text-gray-500 dark:text-gray-400">Department of {{ current_user.department }} • Faculty of {{ current_user.faculty }}</p>
+    </div>
+
+    <!-- Stats Cards Row -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs">Pending Reviews</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ stats.pending_reviews }}</p>
+                </div>
+                <div class="w-9 h-9 bg-[#1E3A5F] rounded-full flex items-center justify-center">
+                    <i class="fas fa-clock text-white text-sm"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs">Approved This Month</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ stats.approved_this_month }}</p>
+                </div>
+                <div class="w-9 h-9 bg-[#1E3A5F] rounded-full flex items-center justify-center">
+                    <i class="fas fa-check-circle text-white text-sm"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs">Rejected This Month</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ stats.rejected_this_month }}</p>
+                </div>
+                <div class="w-9 h-9 bg-[#1E3A5F] rounded-full flex items-center justify-center">
+                    <i class="fas fa-times-circle text-white text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Reviews Table -->
+    <div class="card">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="font-semibold text-gray-800 dark:text-white">Pending Course Reviews</h3>
+            <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded-full">{{ stats.pending_reviews }} pending</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Course Title</th>
+                        <th>Faculty Admin</th>
+                        <th>Submitted Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in pending_courses %}
+                    <tr>
+                        <td class="font-medium">{{ course.title }}</td>
+                        <td>{{ course.faculty_admin }}</td>
+                        <td class="text-sm">{{ course.submitted_date }}</td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="btn-success text-sm" onclick="showReviewModal('{{ course.title }}', 'approve')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn-danger text-sm" onclick="showReviewModal('{{ course.title }}', 'reject')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                                <button class="action-icon" title="View Details">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-8 text-gray-500">
+                            <i class="fas fa-check-circle text-4xl mb-2 block text-green-500"></i>
+                            No pending reviews at this time.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Department Overview -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card">
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-3">Department Statistics</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600 dark:text-gray-400">Total Courses</span>
+                    <span class="font-semibold">24</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600 dark:text-gray-400">Published Courses</span>
+                    <span class="font-semibold text-green-600">16</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600 dark:text-gray-400">Under Review</span>
+                    <span class="font-semibold text-orange-600">{{ stats.pending_reviews }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600 dark:text-gray-400">Total Faculty Admins</span>
+                    <span class="font-semibold">4</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-3">Quick Actions</h3>
+            <div class="flex flex-col gap-2">
+                <a href="{{ url_for('courses.list') }}" class="btn-primary w-full justify-center">
+                    <i class="fas fa-book"></i> Review All Courses
+                </a>
+                <a href="{{ url_for('courses.pending') }}" class="btn-secondary w-full justify-center">
+                    <i class="fas fa-clock"></i> View Pending Approvals
+                </a>
+                <a href="#" class="btn-secondary w-full justify-center">
+                    <i class="fas fa-chart-line"></i> View Department Report
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Review Modal -->
+<div id="review-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-lg bg-white dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white" id="modal-title">Review Course</h3>
+            <button onclick="closeReviewModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mb-4">
+            <p class="text-gray-600 dark:text-gray-400">Course: <span id="modal-course-name" class="font-semibold"></span></p>
+            <p class="text-gray-600 dark:text-gray-400 mt-2">Action: <span id="modal-action" class="font-semibold"></span></p>
+        </div>
+        <div class="mb-4" id="comments-section">
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Comments (Optional)</label>
+            <textarea rows="3" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700" placeholder="Add any remarks..."></textarea>
+        </div>
+        <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeReviewModal()" class="btn-secondary">Cancel</button>
+            <button type="button" id="confirm-action" class="btn-success">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentAction = '';
+    let currentCourse = '';
+    
+    function showReviewModal(courseName, action) {
+        currentCourse = courseName;
+        currentAction = action;
+        document.getElementById('modal-course-name').textContent = courseName;
+        document.getElementById('modal-action').textContent = action === 'approve' ? 'Approve Course' : 'Reject Course';
+        document.getElementById('confirm-action').className = action === 'approve' ? 'btn-success' : 'btn-danger';
+        document.getElementById('confirm-action').innerHTML = action === 'approve' ? '<i class="fas fa-check"></i> Confirm Approve' : '<i class="fas fa-times"></i> Confirm Reject';
+        document.getElementById('review-modal').classList.remove('hidden');
+    }
+    
+    function closeReviewModal() {
+        document.getElementById('review-modal').classList.add('hidden');
+    }
+    
+    document.getElementById('confirm-action').addEventListener('click', function() {
+        alert(currentAction === 'approve' ? `Course "${currentCourse}" approved!` : `Course "${currentCourse}" rejected!`);
+        closeReviewModal();
+    });
+</script>
+{% endblock %}

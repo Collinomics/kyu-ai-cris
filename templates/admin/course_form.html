@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">{{ title }}</h2>
+        <p class="text-gray-500 dark:text-gray-400">Fill in the course details below</p>
+    </div>
+
+    <!-- Course Form -->
+    <div class="card">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <!-- Basic Information Section -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white border-b pb-2 mb-4">Basic Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            Course Title <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.title(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500", placeholder="e.g., Bachelor of Science in Information Technology") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            Course Code <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.code(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 font-mono", placeholder="e.g., BIT-01") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Program Level</label>
+                        {{ form.program_level(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Duration</label>
+                        <div class="flex gap-2">
+                            {{ form.duration(class="w-24 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800") }}
+                            {{ form.duration_unit(class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800") }}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">School/Faculty</label>
+                        {{ form.faculty(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Department</label>
+                        {{ form.department(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Campus</label>
+                        {{ form.campus(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800") }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description Section -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white border-b pb-2 mb-4">Description & Career Prospects</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            Course Description <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.description(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800", rows="4", placeholder="Describe the course objectives and content...") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            Career Prospects <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.career_prospects(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800", rows="3", placeholder="List potential career paths after completing this course...") }}
+                        <p class="text-xs text-gray-400 mt-1">Separate each career with a comma</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entry Requirements Section -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white border-b pb-2 mb-4">Entry Requirements</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            O-Level Minimum <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.olevel_min(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800", placeholder="e.g., 5 passes including Maths and English") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">A-Level Requirements</label>
+                        {{ form.alevel_reqs(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800", placeholder="e.g., 2 principal passes including Maths") }}
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Special Requirements</label>
+                    {{ form.special_requirements(class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800", rows="2", placeholder="Any additional requirements...") }}
+                </div>
+                <div class="mt-3 flex flex-wrap gap-4">
+                    <label class="inline-flex items-center">
+                        {{ form.requires_interview(class="mr-2") }} Interview Required
+                    </label>
+                    <label class="inline-flex items-center">
+                        {{ form.requires_portfolio(class="mr-2") }} Portfolio Required
+                    </label>
+                    <label class="inline-flex items-center">
+                        {{ form.mature_entry(class="mr-2") }} Mature Entry Available
+                    </label>
+                </div>
+            </div>
+
+            <!-- Internship Section -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white border-b pb-2 mb-4">Internship / Industrial Training</h3>
+                <label class="inline-flex items-center">
+                    {{ form.has_internship(class="mr-2") }} This course requires internship
+                </label>
+                <div class="grid grid-cols-2 gap-4 mt-3">
+                    <div>
+                        <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Internship Duration</label>
+                        {{ form.internship_duration(class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 w-full bg-white dark:bg-gray-800", placeholder="e.g., 3 months") }}
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Internship Period</label>
+                        {{ form.internship_period(class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 w-full bg-white dark:bg-gray-800", placeholder="e.g., Year 3, Semester 2") }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="border-t pt-4 mt-6 flex justify-end gap-3">
+                <a href="{{ url_for('courses.list') }}" class="btn-secondary">
+                    Cancel
+                </a>
+                <button type="submit" name="action" value="draft" class="btn-secondary">
+                    <i class="fas fa-save"></i> Save Draft
+                </button>
+                <button type="submit" name="action" value="submit" class="btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit for Approval
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

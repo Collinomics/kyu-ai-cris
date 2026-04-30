@@ -1,0 +1,430 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Fee Management</h2>
+            <p class="text-gray-500 dark:text-gray-400">Manage tuition fees and fee structures</p>
+        </div>
+        <div class="flex gap-2">
+            <button class="btn-secondary" onclick="bulkUpdateFees()">
+                <i class="fas fa-upload"></i> Bulk Update
+            </button>
+            <button class="btn-primary" onclick="openFeeModal()">
+                <i class="fas fa-plus"></i> Set Fee Structure
+            </button>
+        </div>
+    </div>
+
+    <!-- Fee Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm">Total Fee Collections</p>
+                    <p class="text-2xl font-bold text-green-600">UGX 2.45B</p>
+                    <p class="text-xs text-green-500">↑ 12% from last year</p>
+                </div>
+                <div class="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                    <i class="fas fa-money-bill-wave text-green-600"></i>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm">Students with Pending Fees</p>
+                    <p class="text-2xl font-bold text-orange-600">1,234</p>
+                </div>
+                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-exclamation-triangle text-orange-600"></i>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm">Gov't Sponsorship</p>
+                    <p class="text-2xl font-bold text-blue-600">3,456</p>
+                </div>
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-landmark text-blue-600"></i>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm">Private Students</p>
+                    <p class="text-2xl font-bold text-purple-600">4,778</p>
+                </div>
+                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-graduate text-purple-600"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fee Structure Tabs -->
+    <div class="flex border-b border-gray-200 dark:border-gray-700">
+        <button class="px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-blue-600" id="tab-degree" onclick="showDegreeFees()">
+            Degree Programmes
+        </button>
+        <button class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700" id="tab-diploma" onclick="showDiplomaFees()">
+            Diploma Programmes
+        </button>
+        <button class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700" id="tab-postgrad" onclick="showPostgradFees()">
+            Postgraduate
+        </button>
+        <button class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700" id="tab-cert" onclick="showCertificateFees()">
+            Certificate
+        </button>
+    </div>
+
+    <!-- Degree Programmes Fee Table -->
+    <div id="degree-fees-section" class="card">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Degree Programmes Fee Structure</h3>
+            <div class="flex gap-2">
+                <select class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1 text-sm">
+                    <option>2024/2025 Academic Year</option>
+                    <option>2023/2024</option>
+                    <option>2022/2023</option>
+                </select>
+                <button class="btn-secondary text-sm" onclick="editFeeStructure('degree')">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Programme</th>
+                        <th>Course Code</th>
+                        <th>Annual Fees (UGX)</th>
+                        <th>Per Semester (UGX)</th>
+                        <th>Application Fee</th>
+                        <th>Other Fees</th>
+                        <th>Gov't Sponsorship</th>
+                     </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>BSc Information Technology</td>
+                        <td class="font-mono">BIT-01</td>
+                        <td>1,250,000</td>
+                        <td>625,000</td>
+                        <td>50,000</td>
+                        <td>120,000</td>
+                        <td><i class="fas fa-check text-green-600"></i> Yes</td>
+                     </tr>
+                    <tr>
+                        <td>BSc Computer Science</td>
+                        <td class="font-mono">BSC-01</td>
+                        <td>1,250,000</td>
+                        <td>625,000</td>
+                        <td>50,000</td>
+                        <td>120,000</td>
+                        <td><i class="fas fa-check text-green-600"></i> Yes</td>
+                     </tr>
+                    <tr>
+                        <td>Bachelor of Business Administration</td>
+                        <td class="font-mono">BBA-01</td>
+                        <td>1,150,000</td>
+                        <td>575,000</td>
+                        <td>50,000</td>
+                        <td>100,000</td>
+                        <td><i class="fas fa-check text-green-600"></i> Yes</td>
+                     </tr>
+                    <tr>
+                        <td>BSc Nursing</td>
+                        <td class="font-mono">BNS-01</td>
+                        <td>1,350,000</td>
+                        <td>675,000</td>
+                        <td>50,000</td>
+                        <td>150,000</td>
+                        <td><i class="fas fa-check text-green-600"></i> Yes</td>
+                     </tr>
+                    <tr>
+                        <td>BSc Civil Engineering</td>
+                        <td class="font-mono">BCE-01</td>
+                        <td>1,300,000</td>
+                        <td>650,000</td>
+                        <td>50,000</td>
+                        <td>130,000</td>
+                        <td><i class="fas fa-check text-green-600"></i> Yes</td>
+                     </tr>
+                </tbody>
+             </table>
+        </div>
+        <div class="mt-3 text-sm text-gray-500">
+            <i class="fas fa-info-circle"></i> Fees are subject to change. Last updated: 15 April 2026
+        </div>
+    </div>
+
+    <!-- Diploma Programmes Fee Table (Hidden) -->
+    <div id="diploma-fees-section" class="card hidden">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="text-lg font-semibold">Diploma Programmes Fee Structure</h3>
+            <button class="btn-secondary text-sm" onclick="editFeeStructure('diploma')">Edit</button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Programme</th>
+                        <th>Course Code</th>
+                        <th>Annual Fees (UGX)</th>
+                        <th>Per Semester (UGX)</th>
+                        <th>Application Fee</th>
+                     </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Diploma in Information Technology</td>
+                        <td class="font-mono">DIT-01</td>
+                        <td>850,000</td>
+                        <td>425,000</td>
+                        <td>50,000</td>
+                     </tr>
+                    <tr>
+                        <td>Diploma in Business Administration</td>
+                        <td class="font-mono">DBA-01</td>
+                        <td>800,000</td>
+                        <td>400,000</td>
+                        <td>50,000</td>
+                     </tr>
+                    <tr>
+                        <td>Diploma in Education</td>
+                        <td class="font-mono">DED-01</td>
+                        <td>750,000</td>
+                        <td>375,000</td>
+                        <td>50,000</td>
+                     </tr>
+                </tbody>
+             </table>
+        </div>
+    </div>
+
+    <!-- Postgraduate Fee Table (Hidden) -->
+    <div id="postgrad-fees-section" class="card hidden">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="text-lg font-semibold">Postgraduate Programmes Fee Structure</h3>
+            <button class="btn-secondary text-sm" onclick="editFeeStructure('postgrad')">Edit</button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Programme</th>
+                        <th>Course Code</th>
+                        <th>Annual Fees (UGX)</th>
+                        <th>Per Semester (UGX)</th>
+                        <th>Application Fee</th>
+                     </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MSc in Data Science</td>
+                        <td class="font-mono">MDS-01</td>
+                        <td>2,500,000</td>
+                        <td>1,250,000</td>
+                        <td>75,000</td>
+                     </tr>
+                    <tr>
+                        <td>MBA</td>
+                        <td class="font-mono">MBA-01</td>
+                        <td>2,300,000</td>
+                        <td>1,150,000</td>
+                        <td>75,000</td>
+                     </tr>
+                </tbody>
+             </table>
+        </div>
+    </div>
+
+    <!-- Fee Payment History -->
+    <div class="card">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Recent Fee Payments</h3>
+            <button class="btn-secondary text-sm" onclick="viewAllPayments()">
+                View All <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Registration No</th>
+                        <th>Programme</th>
+                        <th>Amount (UGX)</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                     </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Okello</td>
+                        <td>2024-28-BTECH-001</td>
+                        <td>BSc Information Technology</td>
+                        <td>625,000</td>
+                        <td class="text-sm">2026-04-20</td>
+                        <td><span class="status-active">Completed</span></td>
+                     </tr>
+                    <tr>
+                        <td>Sarah Nambi</td>
+                        <td>2024-28-BTECH-002</td>
+                        <td>BSc Computer Science</td>
+                        <td>625,000</td>
+                        <td class="text-sm">2026-04-19</td>
+                        <td><span class="status-active">Completed</span></td>
+                     </tr>
+                    <tr>
+                        <td>Peter Mukasa</td>
+                        <td>2024-28-BTECH-003</td>
+                        <td>Bachelor of Business Admin</td>
+                        <td>575,000</td>
+                        <td class="text-sm">2026-04-18</td>
+                        <td><span class="status-pending">Pending</span></td>
+                     </tr>
+                </tbody>
+             </table>
+        </div>
+    </div>
+</div>
+
+<!-- Fee Structure Modal -->
+<div id="fee-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-lg shadow-lg rounded-lg bg-white dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-white" id="fee-modal-title">Edit Fee Structure</h3>
+            <button onclick="closeFeeModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <form class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1">Programme</label>
+                <select class="w-full border rounded-lg px-3 py-2">
+                    <option>BSc Information Technology (BIT-01)</option>
+                    <option>BSc Computer Science (BSC-01)</option>
+                    <option>Bachelor of Business Administration (BBA-01)</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Annual Fees (UGX)</label>
+                    <input type="number" class="w-full border rounded-lg px-3 py-2" value="1250000">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Per Semester (UGX)</label>
+                    <input type="number" class="w-full border rounded-lg px-3 py-2" value="625000">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Application Fee (UGX)</label>
+                    <input type="number" class="w-full border rounded-lg px-3 py-2" value="50000">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Other Fees (UGX)</label>
+                    <input type="number" class="w-full border rounded-lg px-3 py-2" value="120000">
+                </div>
+            </div>
+            <div>
+                <label class="inline-flex items-center">
+                    <input type="checkbox" class="mr-2" checked> Eligible for Government Sponsorship
+                </label>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t">
+                <button type="button" onclick="closeFeeModal()" class="btn-secondary">Cancel</button>
+                <button type="button" class="btn-primary" onclick="saveFee()">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openFeeModal() {
+        document.getElementById('fee-modal-title').textContent = 'Set Fee Structure';
+        document.getElementById('fee-modal').classList.remove('hidden');
+    }
+    
+    function closeFeeModal() {
+        document.getElementById('fee-modal').classList.add('hidden');
+    }
+    
+    function saveFee() {
+        alert('Fee structure saved successfully!');
+        closeFeeModal();
+    }
+    
+    function editFeeStructure(type) {
+        document.getElementById('fee-modal-title').textContent = `Edit ${type.toUpperCase()} Fee Structure`;
+        document.getElementById('fee-modal').classList.remove('hidden');
+    }
+    
+    function bulkUpdateFees() {
+        alert('Bulk update fees (import from Excel)');
+    }
+    
+    function viewAllPayments() {
+        alert('View all payment history');
+    }
+    
+    let currentFeeTab = 'degree';
+    
+    function showDegreeFees() {
+        currentFeeTab = 'degree';
+        document.getElementById('degree-fees-section').classList.remove('hidden');
+        document.getElementById('diploma-fees-section').classList.add('hidden');
+        document.getElementById('postgrad-fees-section').classList.add('hidden');
+        document.getElementById('cert-fees-section')?.classList.add('hidden');
+        updateTabStyles('tab-degree');
+    }
+    
+    function showDiplomaFees() {
+        currentFeeTab = 'diploma';
+        document.getElementById('degree-fees-section').classList.add('hidden');
+        document.getElementById('diploma-fees-section').classList.remove('hidden');
+        document.getElementById('postgrad-fees-section').classList.add('hidden');
+        document.getElementById('cert-fees-section')?.classList.add('hidden');
+        updateTabStyles('tab-diploma');
+    }
+    
+    function showPostgradFees() {
+        currentFeeTab = 'postgrad';
+        document.getElementById('degree-fees-section').classList.add('hidden');
+        document.getElementById('diploma-fees-section').classList.add('hidden');
+        document.getElementById('postgrad-fees-section').classList.remove('hidden');
+        document.getElementById('cert-fees-section')?.classList.add('hidden');
+        updateTabStyles('tab-postgrad');
+    }
+    
+    function showCertificateFees() {
+        currentFeeTab = 'certificate';
+        document.getElementById('degree-fees-section').classList.add('hidden');
+        document.getElementById('diploma-fees-section').classList.add('hidden');
+        document.getElementById('postgrad-fees-section').classList.add('hidden');
+        document.getElementById('cert-fees-section')?.classList.remove('hidden');
+        updateTabStyles('tab-cert');
+    }
+    
+    function updateTabStyles(activeTabId) {
+        const tabs = ['tab-degree', 'tab-diploma', 'tab-postgrad', 'tab-cert'];
+        tabs.forEach(tabId => {
+            const tab = document.getElementById(tabId);
+            if (tab) {
+                if (tabId === activeTabId) {
+                    tab.className = 'px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-blue-600';
+                } else {
+                    tab.className = 'px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400';
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

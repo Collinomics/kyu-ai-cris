@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Generate Reports</h2>
+        <p class="text-gray-500 dark:text-gray-400">Create and export system reports</p>
+    </div>
+
+    <!-- Report Options Card -->
+    <div class="card">
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Report Configuration</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Report Type *</label>
+                <select id="report-type" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800">
+                    <option value="enrollment">Enrollment Summary (by course)</option>
+                    <option value="applications">Applications by Entry Scheme</option>
+                    <option value="ministry">Ministry of Education Standard Report</option>
+                    <option value="popularity">Course Popularity Report</option>
+                    <option value="admissions">Admissions Statistics</option>
+                    <option value="custom">Custom Report</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Academic Year *</label>
+                <select class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800">
+                    <option>2024/2025</option>
+                    <option>2023/2024</option>
+                    <option>2022/2023</option>
+                    <option>2021/2022</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Faculty/School</label>
+                <select class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800">
+                    <option>All Faculties</option>
+                    <option>Faculty of Computing & IT</option>
+                    <option>Faculty of Business</option>
+                    <option>Faculty of Health Sciences</option>
+                    <option>Faculty of Engineering</option>
+                    <option>Faculty of Education</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Program Level</label>
+                <select class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800">
+                    <option>All Levels</option>
+                    <option>Degree</option>
+                    <option>Diploma</option>
+                    <option>Postgraduate</option>
+                    <option>Certificate</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Start Date</label>
+                <input type="date" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">End Date</label>
+                <input type="date" class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Export Format</label>
+                <select class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800">
+                    <option>Excel (XLSX)</option>
+                    <option>PDF</option>
+                    <option>CSV</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="flex gap-3">
+            <button class="btn-primary" onclick="generateReport()">
+                <i class="fas fa-chart-line"></i> Generate Report
+            </button>
+            <button class="btn-secondary" onclick="scheduleReport()">
+                <i class="fas fa-calendar-alt"></i> Schedule
+            </button>
+            <button class="btn-secondary" onclick="resetFilters()">
+                <i class="fas fa-undo"></i> Reset
+            </button>
+        </div>
+    </div>
+
+    <!-- Report Preview Card -->
+    <div class="card" id="report-preview">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Report Preview</h3>
+            <div class="flex gap-2">
+                <button class="btn-secondary text-sm" onclick="exportReport()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn-secondary text-sm" onclick="printReport()">
+                    <i class="fas fa-print"></i> Print
+                </button>
+            </div>
+        </div>
+        
+        <!-- Report Statistics Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-3 rounded-lg text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400">Total Courses</p>
+                <p class="text-2xl font-bold text-blue-600">124</p>
+            </div>
+            <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded-lg text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
+                <p class="text-2xl font-bold text-green-600">8,234</p>
+            </div>
+            <div class="bg-purple-50 dark:bg-purple-900/30 p-3 rounded-lg text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400">Total Applications</p>
+                <p class="text-2xl font-bold text-purple-600">2,145</p>
+            </div>
+            <div class="bg-orange-50 dark:bg-orange-900/30 p-3 rounded-lg text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400">Acceptance Rate</p>
+                <p class="text-2xl font-bold text-orange-600">88%</p>
+            </div>
+        </div>
+        
+        <!-- Enrollment by Faculty Table -->
+        <h4 class="font-semibold text-gray-800 dark:text-white mb-2">Enrollment by Faculty</h4>
+        <div class="overflow-x-auto mb-6">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Faculty</th>
+                        <th>Total Courses</th>
+                        <th>Total Students</th>
+                        <th>Applications</th>
+                        <th>Acceptance Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Computing & IT</td>
+                        <td>42</td>
+                        <td>2,456</td>
+                        <td>567</td>
+                        <td>92%</td>
+                    </tr>
+                    <tr>
+                        <td>Business</td>
+                        <td>28</td>
+                        <td>1,890</td>
+                        <td>432</td>
+                        <td>87%</td>
+                    </tr>
+                    <tr>
+                        <td>Health Sciences</td>
+                        <td>24</td>
+                        <td>1,567</td>
+                        <td>345</td>
+                        <td>85%</td>
+                    </tr>
+                    <tr>
+                        <td>Engineering</td>
+                        <td>18</td>
+                        <td>1,234</td>
+                        <td>278</td>
+                        <td>89%</td>
+                    </tr>
+                    <tr>
+                        <td>Education</td>
+                        <td>12</td>
+                        <td>1,087</td>
+                        <td>523</td>
+                        <td>86%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Applications by Month Chart -->
+        <h4 class="font-semibold text-gray-800 dark:text-white mb-2">Applications by Month (2026)</h4>
+        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-end gap-2 h-48">
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="w-full bg-blue-500 rounded-t" style="height: 60px"></div>
+                    <span class="text-xs mt-2">Jan</span>
+                    <span class="text-xs font-bold">45</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="w-full bg-blue-500 rounded-t" style="height: 80px"></div>
+                    <span class="text-xs mt-2">Feb</span>
+                    <span class="text-xs font-bold">67</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="w-full bg-blue-500 rounded-t" style="height: 120px"></div>
+                    <span class="text-xs mt-2">Mar</span>
+                    <span class="text-xs font-bold">98</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="w-full bg-blue-500 rounded-t" style="height: 180px"></div>
+                    <span class="text-xs mt-2">Apr</span>
+                    <span class="text-xs font-bold">156</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="w-full bg-gray-300 rounded-t" style="height: 0px"></div>
+                    <span class="text-xs mt-2">May</span>
+                    <span class="text-xs font-bold">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+            <i class="fas fa-info-circle"></i> Report generated on 26 April 2026 at 15:30 EAT
+        </div>
+    </div>
+
+    <!-- Scheduled Reports Section -->
+    <div class="card">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Scheduled Reports</h3>
+            <button class="btn-secondary text-sm" onclick="addSchedule()">
+                <i class="fas fa-plus"></i> Add Schedule
+            </button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Report Name</th>
+                        <th>Frequency</th>
+                        <th>Last Run</th>
+                        <th>Next Run</th>
+                        <th>Recipients</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Weekly Enrollment Report</td>
+                        <td>Weekly (Mondays)</td>
+                        <td>21 Apr 2026</td>
+                        <td>28 Apr 2026</td>
+                        <td>registrar@kyu.ac.ug</td>
+                        <td>
+                            <button class="action-icon" onclick="editSchedule()"><i class="fas fa-edit text-blue-600"></i></button>
+                            <button class="action-icon" onclick="deleteSchedule()"><i class="fas fa-trash text-red-600"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Monthly Admissions Summary</td>
+                        <td>Monthly (1st)</td>
+                        <td>01 Apr 2026</td>
+                        <td>01 May 2026</td>
+                        <td>admissions@kyu.ac.ug</td>
+                        <td>
+                            <button class="action-icon" onclick="editSchedule()"><i class="fas fa-edit text-blue-600"></i></button>
+                            <button class="action-icon" onclick="deleteSchedule()"><i class="fas fa-trash text-red-600"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Schedule Modal -->
+<div id="schedule-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-lg bg-white dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Schedule Report</h3>
+            <button onclick="closeScheduleModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <label class="block text-sm font-medium mb-1">Report Type</label>
+                <select class="w-full border rounded-lg px-3 py-2">
+                    <option>Enrollment Summary</option>
+                    <option>Applications Report</option>
+                    <option>Ministry Report</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Frequency</label>
+                <select class="w-full border rounded-lg px-3 py-2">
+                    <option>Daily</option>
+                    <option>Weekly</option>
+                    <option>Monthly</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Recipient Email(s)</label>
+                <input type="email" class="w-full border rounded-lg px-3 py-2" placeholder="email@example.com">
+            </div>
+            <div class="flex justify-end gap-2 pt-3">
+                <button onclick="closeScheduleModal()" class="btn-secondary">Cancel</button>
+                <button onclick="saveSchedule()" class="btn-primary">Save Schedule</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function generateReport() {
+        document.getElementById('report-preview').scrollIntoView({ behavior: 'smooth' });
+        alert('Report generated successfully!');
+    }
+    
+    function exportReport() {
+        alert('Exporting report...');
+    }
+    
+    function printReport() {
+        window.print();
+    }
+    
+    function scheduleReport() {
+        document.getElementById('schedule-modal').classList.remove('hidden');
+    }
+    
+    function addSchedule() {
+        document.getElementById('schedule-modal').classList.remove('hidden');
+    }
+    
+    function closeScheduleModal() {
+        document.getElementById('schedule-modal').classList.add('hidden');
+    }
+    
+    function saveSchedule() {
+        alert('Report schedule saved!');
+        closeScheduleModal();
+    }
+    
+    function resetFilters() {
+        alert('Filters reset');
+    }
+    
+    function editSchedule() {
+        alert('Edit scheduled report');
+    }
+    
+    function deleteSchedule() {
+        if(confirm('Delete this scheduled report?')) {
+            alert('Schedule deleted');
+        }
+    }
+</script>
+{% endblock %}
